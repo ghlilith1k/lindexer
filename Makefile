@@ -5,6 +5,6 @@ install:
 	@grep "PRETTY_NAME" /etc/os-release | cut -d'=' -f2
 	@echo "compiling and installing lindexer v0.0.1-alpha"
 	@echo "please wait..."
-	@cargo build --release --quiet
+	@cargo build --release
 	@sudo install -m 755 target/release/lindexer /usr/local/bin/lindexer
 	@echo "lindexer installed at /usr/local/bin/lindexer"

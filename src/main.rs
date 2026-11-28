@@ -30,10 +30,13 @@ use crossterm::{
 use chrono::{Local, Timelike};
 use glob::glob;
 
-// constants
+// embedded strings
 const CONFIG_FILE: &str = ".config/lindexer/config.conf";
 const CONFIG_DIR: &str = ".config/lindexer";
 const LOG_FILE: &str = ".config/lindexer/logs.txt";
+
+// embedded files
+const CONFIG_FILE_EXAMPLE: &str = include_str!("example-config.conf");
 
 // main thread
 fn main() -> Result<(), std::io::Error>  {
@@ -229,19 +232,17 @@ struct Sort {}
 impl Sort {
 
     fn sort(directory: &str) {
-        if Path::new(directory.trim()).is_dir() {
-            let sortdir = format!("{}/*", directory);
-            for entry in glob(&sortdir).expect("could not get entries") {
-                let entry = entry.unwrap();
-                let file = entry.to_string_lossy();
-                if file.contains(".mp3") {
-                    println!("found mp3 file: {}", file)
-                } else {
-                    println!("hmmm")
+        let sortdir = format!("{}/*", directory.trim());
+        for entry in glob(&sortdir).unwrap() {
+            match entry {
+                Ok(file) => {
+                    let file = file.to_string_lossy();
+                    if file.contains(".mp3") {
+                        println!("found mp3 file: {}\r\n", file)
+                    }
                 }
+                Err(error) => { println!("couldn't get entries: {}", error) }
             }
-        } else {
-            println!("{} directory not found\r\n", directory)
         }
     }
 
