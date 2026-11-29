@@ -17,7 +17,7 @@
 
 // dependencies
 use std::{
-    io::{Write},
+    io::Write,
     fs,
     fs::{OpenOptions,File},
     env,
@@ -36,55 +36,63 @@ const CONFIG_DIR: &str = ".config/lindexer";
 const LOG_FILE: &str = ".config/lindexer/logs.txt";
 
 // embedded files
-const CONFIG_FILE_EXAMPLE: &str = include_str!("example-config.conf");
+const CONFIG_FILE_EXAMPLE: &str = include_str!("config.conf");
 
 // main thread
 fn main() -> Result<(), std::io::Error>  {
     
     // all the parsing stuff
+    let mut filevectors = Sort {
+        mp3files: [].to_vec(),
+        mp4files: [].to_vec(),
+        pngfiles: [].to_vec()
+    };
     let mut index = Log {
         log_index: "".to_string()
     };
     let config = if Config::validate(CONFIG_FILE) {
         Config::parse(CONFIG_FILE.to_string())
     } else {
-        Config::create(CONFIG_DIR, CONFIG_FILE);
+        Config::create(CONFIG_DIR, CONFIG_FILE, CONFIG_FILE_EXAMPLE);
         return Ok(())
     };
     let logging = config.logging;
     let mut sortdir = config.sortdir;
+    let mp3dir = config.mp3dir;
+    let mp4dir = config.mp4dir;
+    let pngdir = config.pngdir;
     if sortdir == "".to_string() {
         sortdir = "none".to_string()
     }
 
-    // ----------THE ACTUAL CODE----------
+    // ----------| THE ACTUAL CODE |----------
     Input::start();
     println!("lindexer v0.0.2-alpha\r\nCopyright (C) 2026 ghlilith1k\r\ncheck https://github.com/ghlilith1k/lindexer for details\r\n\nq: quit, h: help, c: check config, s: sort\r\n");
     loop {
         match Input::check() {
             'q' => { break }
-            'h' => { println!("index:\r\n\x20 quit (q): terminates the program\r\n\x20 help (h): prints this message\r\n\x20 check config (c): checks config variables applied at runtime\r\n\x20 sort (s): sorts files in specified directory\r\n") }
+            'h' => { 
+                println!("index:\r\n\x20 quit (q): terminates the program\r\n\x20 help (h): prints this message\r\n\x20 check config (c): checks config variables applied at runtime\r\n\x20 sort (s): sorts files in specified directory\r\n");
+                break
+            }
             'c' => { 
-                println!("logging = {}, sortdir = {}\r\n", logging, sortdir);
+                println!("\r\nlogging = {}\r\nsortdir = {}\r\nmp3dir = {}\r\nmp4dir = {}\r\npngdir = {}\r\n", 
+                logging, sortdir, mp3dir, mp4dir, pngdir
+                );
+                break
                 if sortdir == "none" {
                     println!("no sortdir defined, please define it in ~/.config/lindexer/config.conf\r\nremember, it has to be inside another directory\r\n");
                     break
                 }
             }
             's' => {
-                let mut filevectors = Sort {
-                    mp3files: [].to_vec(),
-                    mp4files: [].to_vec(),
-                    pngfiles: [].to_vec()
-                };
                 filevectors.getfiles(&sortdir);
-                println!("{:?}\r\n{:?}\r\n{:?}\r\n", filevectors.mp3files, filevectors.mp4files, filevectors.pngfiles);
                 break
             }
             _ => {}
         }
     }
-    // ----------END----------
+    // ----------| END |----------
 
     Input::stop();
     println!("exiting");
@@ -93,9 +101,12 @@ fn main() -> Result<(), std::io::Error>  {
 }
 
 // config implementations
-pub struct Config {
-    pub logging: bool,
-    pub sortdir: String
+struct Config {
+    logging: bool,
+    sortdir: String,
+    mp3dir: String,
+    mp4dir: String,
+    pngdir: String
 }
 impl Config {
     
@@ -103,6 +114,9 @@ impl Config {
     fn parse(path: String) -> Config {
         let mut logging = false;
         let mut sortdir = String::new();
+        let mut mp3dir = String::new();
+        let mut mp4dir = String::new();
+        let mut pngdir = String::new();
         let home = env::var_os("HOME").expect("HOME not set");
         let config_file = PathBuf::from(home).join(path);
         match fs::read_to_string(config_file) {
@@ -117,9 +131,10 @@ impl Config {
                                 logging = true
                             }
                         }
-                        "sortdir" => {
-                            sortdir.push_str(value)
-                        } 
+                        "sortdir" => { sortdir.push_str(value) }
+                        "mp3dir" => { mp3dir.push_str(value) }
+                        "mp4dir" => { mp4dir.push_str(value) }
+                        "pngdir" => { pngdir.push_str(value) }
                         _ => {}
                     }
                 }
@@ -128,7 +143,13 @@ impl Config {
                 println!("couldn't read config file contents: {}\r\n", error);
             }
         }
-        return Config { logging: logging, sortdir: sortdir }
+        return Config { 
+            logging: logging, 
+            sortdir: sortdir, 
+            mp3dir: mp3dir,
+            mp4dir: mp4dir,
+            pngdir: pngdir
+        }
     }
     
     // config validator
@@ -139,14 +160,15 @@ impl Config {
     }
     
     // config creators
-    fn create(dir: &str, file: &str) {
+    fn create(dir: &str, file: &str, example: &str) {
         let home = env::var_os("HOME").expect("HOME not set");
         let config_dir = PathBuf::from(&home).join(dir);
-        let config_file = PathBuf::from(home).join(file);
+        let config_file = PathBuf::from(&home).join(file);
         loop {
             if config_dir.is_dir() {
                 match File::create(&config_file) {
                     Ok(_) => {
+                        fs::write(config_file, example).expect("failed to write to file");
                         println!("successfully created config file, relaunch lindexer\r\n");
                         break
                     }
@@ -172,7 +194,6 @@ impl Config {
 }
 
 // logging
-#[derive(Debug)]
 struct Log {
     log_index: String,
 }
@@ -244,6 +265,7 @@ struct Sort {
 }
 impl Sort {
 
+    // file fetching
     fn getfiles(&mut self, directory: &str) {
         let mut mp3vector: Vec<String> = Vec::new();
         let mut mp4vector: Vec<String> = Vec::new();
@@ -255,13 +277,10 @@ impl Sort {
                     Ok(file) => {
                         let file = file.to_string_lossy();
                         if file.ends_with(".mp3") {
-                            println!("found mp3 file: {}\r\n", file);
                             mp3vector.push(file.to_string())
                         } else if file.ends_with(".mp4") {
-                            println!("found mp4 file: {}\r\n", file);
                             mp4vector.push(file.to_string())
                         } else if file.ends_with(".png") {
-                            println!("found png file: {}\r\n", file);
                             pngvector.push(file.to_string())
                         }
                     }
@@ -277,4 +296,7 @@ impl Sort {
         self.pngfiles.push(pngvector.into_iter().collect())
     }
 
+    fn sort() {
+
+    }
 }
