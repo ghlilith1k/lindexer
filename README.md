@@ -56,7 +56,7 @@ just a starting point for future release
 - implemented logging
 - implemented input handling
 
-# release v0.0.3-alpha - packaged
+## release v0.0.3-alpha - packaged
 
 - implemented basic sorting algorithm
 - implemented fs calls
