@@ -71,7 +71,15 @@ fn main() -> Result<(), std::io::Error>  {
                     break
                 }
             }
-            's' => { Sort::sort(&sortdir) }
+            's' => {
+                let mut filevectors = Sort {
+                    mp3files: [].to_vec(),
+                    mp4files: [].to_vec(),
+                    pngfiles: [].to_vec()
+                };
+                filevectors.getfiles(&sortdir);
+                println!("{:?}\r\n{:?}\r\n{:?}\r\n", filevectors.mp3files, filevectors.mp4files, filevectors.pngfiles)
+            }
             _ => {}
         }
     }
@@ -228,22 +236,42 @@ impl Input {
 }
 
 // sorting
-struct Sort {}
+struct Sort {
+    mp3files: Vec<String>,
+    mp4files: Vec<String>,
+    pngfiles: Vec<String>
+}
 impl Sort {
 
-    fn sort(directory: &str) {
-        let sortdir = format!("{}/*", directory.trim());
-        for entry in glob(&sortdir).unwrap() {
-            match entry {
-                Ok(file) => {
-                    let file = file.to_string_lossy();
-                    if file.contains(".mp3") {
-                        println!("found mp3 file: {}\r\n", file)
+    fn getfiles(&mut self, directory: &str) {
+        let mut mp3vector: Vec<String> = Vec::new();
+        let mut mp4vector: Vec<String> = Vec::new();
+        let mut pngvector: Vec<String> = Vec::new();
+        if Path::new(directory.trim()).is_dir() {
+            let sortdir = format!("{}/*", directory.trim());
+            for entry in glob(&sortdir).unwrap() {
+                match entry {
+                    Ok(file) => {
+                        let file = file.to_string_lossy();
+                        if file.ends_with(".mp3") {
+                            println!("found mp3 file: {}\r\n", file);
+                            mp3vector.push(file.to_string())
+                        } else if file.ends_with(".mp4") {
+                            println!("found mp4 file: {}\r\n", file);
+                            mp4vector.push(file.to_string())
+                        } else if file.ends_with(".png") {
+                            println!("found png file: {}\r\n", file);
+                            pngvector.push(file.to_string())
+                        }
                     }
+                    Err(error) => { println!("couldn't get entries: {}", error) }
                 }
-                Err(error) => { println!("couldn't get entries: {}", error) }
             }
+        } else {
+            println!("sorting directory directory not found\r\n")
         }
+        // return Sort { mp3files: mp3vector, mp4files: mp4vector, pngfiles: pngvector }
+        self.mp3files.push(mp3vector.into_iter().collect())
     }
 
 }
