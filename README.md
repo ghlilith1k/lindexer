@@ -44,6 +44,7 @@ lindexer is a CLI utility for by-type file sorting/indexing, basically it gets t
 - implement automatic directory maker/resolver
 - extend config
 - add logo
+- add "features" tab in README.md
 
 # Changelog
 
