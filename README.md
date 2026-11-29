@@ -28,7 +28,7 @@ lindexer is a CLI utility for by-type file sorting/indexing, basically it gets t
 
 - current version: v0.0.3-alpha
 - current stable: none
-- total lines of code: 302
+- total lines of code: 346
 - for future releases: see "Dev Notes"
 
 # Dev Notes / Known Issues
@@ -43,6 +43,7 @@ lindexer is a CLI utility for by-type file sorting/indexing, basically it gets t
 - implement a more advanced sorting algorithm
 - implement automatic directory maker/resolver
 - extend config
+- add logo
 
 # Changelog
 
@@ -55,7 +56,7 @@ just a starting point for future release
 - implemented logging
 - implemented input handling
 
-# release v0.0.3-alpha - pending
+# release v0.0.3-alpha - packaged
 
 - implemented basic sorting algorithm
 - implemented fs calls

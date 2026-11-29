@@ -57,7 +57,6 @@ fn main() -> Result<(), std::io::Error>  {
         return Ok(())
     };
     let logging = config.logging;
-    let mut base = config.base;
     let mut sortdir = config.sortdir;
     let mp3dir = config.mp3dir;
     let mp4dir = config.mp4dir;
@@ -77,7 +76,7 @@ fn main() -> Result<(), std::io::Error>  {
                 break
             }
             'c' => { 
-                println!("\r\nlogging = {}\r\nsortdir = {}\r\nmp3dir = {}\r\nmp4dir = {}\r\npngdir = {}\r\n", 
+                println!("logging = {}\r\nsortdir = {}\r\nmp3dir = {}\r\nmp4dir = {}\r\npngdir = {}\r\n", 
                 logging, sortdir, mp3dir, mp4dir, pngdir
                 );
                 break
@@ -88,9 +87,9 @@ fn main() -> Result<(), std::io::Error>  {
             }
             's' => {
                 filevectors.sort(&sortdir);
-                Sort::index("mp3", &filevectors.mp3files, &base, &mp3dir.trim());
-                Sort::index("mp4", &filevectors.mp4files, &base, &mp4dir.trim());
-                Sort::index("png", &filevectors.pngfiles, &base, &pngdir.trim());
+                Sort::index("mp3", &filevectors.mp3files, &mp3dir.trim());
+                Sort::index("mp4", &filevectors.mp4files, &mp4dir.trim());
+                Sort::index("png", &filevectors.pngfiles, &pngdir.trim());
                 break
 
             }
@@ -108,7 +107,6 @@ fn main() -> Result<(), std::io::Error>  {
 // config implementations
 struct Config {
     logging: bool,
-    base: String,
     sortdir: String,
     mp3dir: String,
     mp4dir: String,
@@ -153,7 +151,6 @@ impl Config {
         }
         return Config { 
             logging: logging,
-            base: base,
             sortdir: sortdir, 
             mp3dir: mp3dir,
             mp4dir: mp4dir,
@@ -305,19 +302,29 @@ impl Sort {
         self.pngfiles.push(pngvector.into_iter().collect())
     }
 
-    fn index(vectype: &str, source: &Vec<String>, base: &str, target: &str) {
+    // file indexing
+    fn index(vectype: &str, source: &Vec<String>, target: &str) {
+        if source.len() == 1 {
+            match vectype {
+                "mp3" => { println!("no audio files to sort\r\n") }
+                "mp4" => { println!("no video files to sort\r\n") }
+                "png" => { println!("no image files to sort\r\n") }
+                _ => {}
+            }
+            return
+        }
         let mut counter = 0;
         for file in source {
             let filename = file.split('/').last().unwrap();
-            let mut filetarget = base.trim().to_string();
-            //filetarget.push_str(target);
+            let mut filetarget = String::new();
+            filetarget.push_str(target);
             filetarget.push_str("/");
             filetarget.push_str(filename);
             match fs::copy(file, &filetarget) {
                 Ok(_) => { 
                     match fs::remove_file(file) {
                         Ok(_) => {
-                            println!("{} moved to {} successfully\r\n", file, target);
+                            println!("{} moved to {} successfully\r\n", file, filetarget);
                             counter += 1
                         }
                         Err(error) => { println!("{} got copied but didn't got cleaned properly\r\n", error) }
