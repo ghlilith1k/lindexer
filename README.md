@@ -65,3 +65,7 @@ just a starting point for future release
 - reordered uses
 - added example config
 - added files fetching algorithm
+
+## release v0.1.0-beta - not in development yet
+
+planning...
