@@ -78,7 +78,8 @@ fn main() -> Result<(), std::io::Error>  {
                     pngfiles: [].to_vec()
                 };
                 filevectors.getfiles(&sortdir);
-                println!("{:?}\r\n{:?}\r\n{:?}\r\n", filevectors.mp3files, filevectors.mp4files, filevectors.pngfiles)
+                println!("{:?}\r\n{:?}\r\n{:?}\r\n", filevectors.mp3files, filevectors.mp4files, filevectors.pngfiles);
+                break
             }
             _ => {}
         }
@@ -271,7 +272,9 @@ impl Sort {
             println!("sorting directory directory not found\r\n")
         }
         // return Sort { mp3files: mp3vector, mp4files: mp4vector, pngfiles: pngvector }
-        self.mp3files.push(mp3vector.into_iter().collect())
+        self.mp3files.push(mp3vector.into_iter().collect());
+        self.mp4files.push(mp4vector.into_iter().collect());
+        self.pngfiles.push(pngvector.into_iter().collect())
     }
 
 }
