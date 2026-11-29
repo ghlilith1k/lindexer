@@ -68,4 +68,9 @@ just a starting point for future release
 
 ## release v0.1.0-beta - not in development yet
 
-planning...
+- heavily reshaped program structure
+- verbosily commented the code
+- improved config system
+- improved indexing algorithm
+- fixed licensing headers
+- added logo
