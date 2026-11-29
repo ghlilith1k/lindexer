@@ -57,6 +57,7 @@ fn main() -> Result<(), std::io::Error>  {
         return Ok(())
     };
     let logging = config.logging;
+    let mut base = config.base;
     let mut sortdir = config.sortdir;
     let mp3dir = config.mp3dir;
     let mp4dir = config.mp4dir;
@@ -67,7 +68,7 @@ fn main() -> Result<(), std::io::Error>  {
 
     // ----------| THE ACTUAL CODE |----------
     Input::start();
-    println!("lindexer v0.0.2-alpha\r\nCopyright (C) 2026 ghlilith1k\r\ncheck https://github.com/ghlilith1k/lindexer for details\r\n\nq: quit, h: help, c: check config, s: sort\r\n");
+    println!("lindexer v0.0.3-alpha\r\nCopyright (C) 2026 ghlilith1k\r\ncheck https://github.com/ghlilith1k/lindexer for details\r\n\nq: quit, h: help, c: check config, s: sort\r\n");
     loop {
         match Input::check() {
             'q' => { break }
@@ -86,8 +87,12 @@ fn main() -> Result<(), std::io::Error>  {
                 }
             }
             's' => {
-                filevectors.getfiles(&sortdir);
+                filevectors.sort(&sortdir);
+                Sort::index("mp3", &filevectors.mp3files, &base, &mp3dir.trim());
+                Sort::index("mp4", &filevectors.mp4files, &base, &mp4dir.trim());
+                Sort::index("png", &filevectors.pngfiles, &base, &pngdir.trim());
                 break
+
             }
             _ => {}
         }
@@ -103,6 +108,7 @@ fn main() -> Result<(), std::io::Error>  {
 // config implementations
 struct Config {
     logging: bool,
+    base: String,
     sortdir: String,
     mp3dir: String,
     mp4dir: String,
@@ -113,6 +119,7 @@ impl Config {
     // config parser
     fn parse(path: String) -> Config {
         let mut logging = false;
+        let mut base = String::new();
         let mut sortdir = String::new();
         let mut mp3dir = String::new();
         let mut mp4dir = String::new();
@@ -135,6 +142,7 @@ impl Config {
                         "mp3dir" => { mp3dir.push_str(value) }
                         "mp4dir" => { mp4dir.push_str(value) }
                         "pngdir" => { pngdir.push_str(value) }
+                        "base" => { base.push_str(value) }
                         _ => {}
                     }
                 }
@@ -144,7 +152,8 @@ impl Config {
             }
         }
         return Config { 
-            logging: logging, 
+            logging: logging,
+            base: base,
             sortdir: sortdir, 
             mp3dir: mp3dir,
             mp4dir: mp4dir,
@@ -266,7 +275,7 @@ struct Sort {
 impl Sort {
 
     // file fetching
-    fn getfiles(&mut self, directory: &str) {
+    fn sort(&mut self, directory: &str) {
         let mut mp3vector: Vec<String> = Vec::new();
         let mut mp4vector: Vec<String> = Vec::new();
         let mut pngvector: Vec<String> = Vec::new();
@@ -296,7 +305,35 @@ impl Sort {
         self.pngfiles.push(pngvector.into_iter().collect())
     }
 
-    fn sort() {
+    fn index(vectype: &str, source: &Vec<String>, base: &str, target: &str) {
+        let mut counter = 0;
+        for file in source {
+            let filename = file.split('/').last().unwrap();
+            let mut filetarget = base.trim().to_string();
+            //filetarget.push_str(target);
+            filetarget.push_str("/");
+            filetarget.push_str(filename);
+            match fs::copy(file, &filetarget) {
+                Ok(_) => { 
+                    match fs::remove_file(file) {
+                        Ok(_) => {
+                            println!("{} moved to {} successfully\r\n", file, target);
+                            counter += 1
+                        }
+                        Err(error) => { println!("{} got copied but didn't got cleaned properly\r\n", error) }
+                    }
+                }
+                Err(error) => { println!("couldn't move {} to {}: {}\r\n", file, filetarget, error) }
+            }
 
+        }
+        if counter == source.len() {
+            match vectype {
+                "mp3" => { println!("{} audio files moved successfully\r\n", counter) }
+                "mp4" => { println!("{} video files moved successfully\r\n", counter) }
+                "png" => { println!("{} image files moved successfully\r\n", counter) }
+                _ => {}
+            }
+        }
     }
 }
