@@ -34,28 +34,43 @@ use glob::glob;
 const CONFIG_FILE: &str = ".config/lindexer/config.conf";
 const CONFIG_DIR: &str = ".config/lindexer";
 const LOG_FILE: &str = ".config/lindexer/logs.txt";
-
-// embedded files
 const CONFIG_FILE_EXAMPLE: &str = include_str!("config.conf");
 
+// embedded scripts
+mod configcreator;
+mod configparser;
+mod configvalidator;
+mod fileindexer;
+mod filesorter;
+mod inputchecker;
+mod inputstarter;
+mod inputstopper;
+mod logprinter;
+mod logwriter;
+
 // main thread
-fn main() -> Result<(), std::io::Error>  {
+fn main() {
     
-    // all the parsing stuff
+    // all the parsi Result<(), std::io::Error> ng stuff
     let mut filevectors = Sort {
         mp3files: [].to_vec(),
         mp4files: [].to_vec(),
         pngfiles: [].to_vec()
     };
+    if configvalidator::validate(CONFIG_FILE) == false {
+        return
+    }
+    let config = configparser::Config {
+        logging: false,
+        sortdir: String::new(),
+        mp3dir: String::new(),
+        mp4dir: String::new(),
+        pngdir: String::new()
+    };
     let mut index = Log {
         log_index: "".to_string()
     };
-    let config = if Config::validate(CONFIG_FILE) {
-        Config::parse(CONFIG_FILE.to_string())
-    } else {
-        Config::create(CONFIG_DIR, CONFIG_FILE, CONFIG_FILE_EXAMPLE);
-        return Ok(())
-    };
+    
     let logging = config.logging;
     let mut sortdir = config.sortdir;
     let mp3dir = config.mp3dir;
@@ -100,70 +115,13 @@ fn main() -> Result<(), std::io::Error>  {
 
     Input::stop();
     println!("exiting");
-    Log::writelog(LOG_FILE, &index)
+    Log::writelog(LOG_FILE, &index);
     
 }
 
 // config implementations
-struct Config {
-    logging: bool,
-    sortdir: String,
-    mp3dir: String,
-    mp4dir: String,
-    pngdir: String
-}
+struct Config {}
 impl Config {
-    
-    // config parser
-    fn parse(path: String) -> Config {
-        let mut logging = false;
-        let mut base = String::new();
-        let mut sortdir = String::new();
-        let mut mp3dir = String::new();
-        let mut mp4dir = String::new();
-        let mut pngdir = String::new();
-        let home = env::var_os("HOME").expect("HOME not set");
-        let config_file = PathBuf::from(home).join(path);
-        match fs::read_to_string(config_file) {
-            Ok(config) => {
-                for line in config.lines() {
-                    let Some((variable, value)) = line.split_once('=') else {
-                        continue
-                    };
-                    match variable.trim() {
-                        "logging" => {
-                            if value.trim() == "true" {
-                                logging = true
-                            }
-                        }
-                        "sortdir" => { sortdir.push_str(value) }
-                        "mp3dir" => { mp3dir.push_str(value) }
-                        "mp4dir" => { mp4dir.push_str(value) }
-                        "pngdir" => { pngdir.push_str(value) }
-                        "base" => { base.push_str(value) }
-                        _ => {}
-                    }
-                }
-            }
-            Err(error) => { 
-                println!("couldn't read config file contents: {}\r\n", error);
-            }
-        }
-        return Config { 
-            logging: logging,
-            sortdir: sortdir, 
-            mp3dir: mp3dir,
-            mp4dir: mp4dir,
-            pngdir: pngdir
-        }
-    }
-    
-    // config validator
-    fn validate(path: &str) -> bool {
-        let home = env::var_os("HOME").expect("HOME not set");
-        let config_file = PathBuf::from(home).join(path);
-        Path::new(&config_file).is_file()
-    }
     
     // config creators
     fn create(dir: &str, file: &str, example: &str) {
