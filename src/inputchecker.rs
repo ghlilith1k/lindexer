@@ -14,3 +14,29 @@
 // You should have received a copy of the GNU General Public License along
 // with this program; if not, write to the Free Software Foundation, Inc.,
 // 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+
+// dependencies
+use crossterm::{
+    event::{
+        read,
+        Event,
+        KeyCode
+    }
+};
+
+// input checker
+pub fn check() -> char {
+    if let Ok(Event::Key(current)) = read() {
+        if current.code == KeyCode::Char('q') {
+            return 'q'
+        } else if current.code == KeyCode::Char('h') {
+            return 'h'
+        } else if current.code == KeyCode::Char('c') {
+            return 'c'
+        } else if current.code == KeyCode::Char('s') {
+            return 's'
+        } else { return '_' }
+    } else {
+        return '_'
+    }
+}

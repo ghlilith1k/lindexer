@@ -94,10 +94,10 @@ fn main() {
     }
 
     // ----------| THE ACTUAL CODE |----------
-    Input::start();
+    inputstarter::start();
     println!("lindexer v0.0.3-alpha\r\nCopyright (C) 2026 ghlilith1k\r\ncheck https://github.com/ghlilith1k/lindexer for details\r\n\nq: quit, h: help, c: check config, s: sort\r\n");
     loop {
-        match Input::check() {
+        match inputchecker::check() {
             'q' => { break }
             'h' => { 
                 println!("index:\r\n\x20 quit (q): terminates the program\r\n\x20 help (h): prints this message\r\n\x20 check config (c): checks config variables applied at runtime\r\n\x20 sort (s): sorts files in specified directory\r\n");
@@ -126,47 +126,9 @@ fn main() {
     }
     // ----------| END |----------
 
-    Input::stop();
+    inputstopper::stop();
     println!("exiting");
     
-}
-
-struct Input {}
-impl Input {
-    
-    // starts raw mode
-    fn start() {
-        match terminal::enable_raw_mode() {
-            Ok(_) => {}
-            Err(error) => { println!("failed to enable raw mode: {}", error); return }
-        }
-    }
-    
-    // stops raw mode
-    fn stop() {
-        match terminal::disable_raw_mode() {
-            Ok(_) => {}
-            Err(error) => { println!("failed to disable raw mode: {}", error); return }
-        }
-    }
-    
-    // checks current char
-    fn check() -> char {
-        if let Ok(Event::Key(current)) = read() {
-            if current.code == KeyCode::Char('q') {
-                return 'q'
-            } else if current.code == KeyCode::Char('h') {
-                return 'h'
-            } else if current.code == KeyCode::Char('c') {
-                return 'c'
-            } else if current.code == KeyCode::Char('s') {
-                return 's'
-            } else { return '_' }
-        } else {
-            return '_'
-        }
-    }
-
 }
 
 // sorting

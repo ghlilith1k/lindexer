@@ -14,3 +14,14 @@
 // You should have received a copy of the GNU General Public License along
 // with this program; if not, write to the Free Software Foundation, Inc.,
 // 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+
+// dependencies
+use crossterm::terminal;
+
+// input stopper
+pub fn stop() {
+    match terminal::disable_raw_mode() {
+        Ok(_) => {}
+        Err(error) => { println!("failed to disable raw mode: {}", error); return }
+    }
+}
