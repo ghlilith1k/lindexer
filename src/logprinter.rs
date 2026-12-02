@@ -14,3 +14,24 @@
 // You should have received a copy of the GNU General Public License along
 // with this program; if not, write to the Free Software Foundation, Inc.,
 // 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+
+// dependencies
+use chrono::{
+    Local,
+    Timelike
+};
+
+// log printer
+pub struct Log {
+    pub log_index: String,
+}
+pub fn printlog(message: String, logging: bool) -> Log {
+    let now = Local::now();
+    let message = format!("[{:02}:{:02}:{:02}] {}", now.hour(), now.minute(), now.second(), message);
+    println!("{}\r\n", message);
+    if logging {
+        return Log { log_index: message }
+    } else {
+        return Log { log_index: "".to_string() }
+    }
+}

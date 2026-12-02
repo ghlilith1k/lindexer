@@ -14,3 +14,23 @@
 // You should have received a copy of the GNU General Public License along
 // with this program; if not, write to the Free Software Foundation, Inc.,
 // 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+
+// dependencies
+use std::{
+    env,
+    path::PathBuf,
+    fs::OpenOptions,
+    io::Write
+};
+
+// embedded scripts
+#[path = "logprinter.rs"]
+mod logprinter;
+
+// log writer
+pub fn writelog(file: &str, strings: logprinter::Log) -> std::io::Result<()> {
+        let home = env::var_os("HOME").expect("HOME not set");
+        let target = PathBuf::from(home).join(file);
+        let mut final_target = OpenOptions::new().create(true).append(true).open(target)?;
+        final_target.write_all(strings.log_index.as_bytes())
+}

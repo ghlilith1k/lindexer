@@ -30,49 +30,45 @@ pub struct Config {
     pub mp4dir: String,
     pub pngdir: String
 }
-impl Config {
-    
-    // config parser
-    pub fn parse(path: &str) -> Config {
-        let mut logging = false;
-        let mut base = String::new();
-        let mut sortdir = String::new();
-        let mut mp3dir = String::new();
-        let mut mp4dir = String::new();
-        let mut pngdir = String::new();
-        let home = env::var_os("HOME").expect("HOME not set");
-        let config_file = PathBuf::from(home).join(path);
-        match fs::read_to_string(config_file) {
-            Ok(config) => {
-                for line in config.lines() {
-                    let Some((variable, value)) = line.split_once('=') else {
-                        continue
-                    };
-                    match variable.trim() {
-                        "logging" => {
-                            if value.trim() == "true" {
-                                logging = true
-                            }
+pub fn parse(path: &str) -> Config {
+    let mut logging = false;
+    let mut base = String::new();
+    let mut sortdir = String::new();
+    let mut mp3dir = String::new();
+    let mut mp4dir = String::new();
+    let mut pngdir = String::new();
+    let home = env::var_os("HOME").expect("HOME not set");
+    let config_file = PathBuf::from(home).join(path);
+    match fs::read_to_string(config_file) {
+        Ok(config) => {
+            for line in config.lines() {
+                let Some((variable, value)) = line.split_once('=') else {
+                    continue
+                };
+                match variable.trim() {
+                    "logging" => {
+                        if value.trim() == "true" {
+                            logging = true
                         }
-                        "sortdir" => { sortdir.push_str(value) }
-                        "mp3dir" => { mp3dir.push_str(value) }
-                        "mp4dir" => { mp4dir.push_str(value) }
-                        "pngdir" => { pngdir.push_str(value) }
-                        "base" => { base.push_str(value) }
-                        _ => {}
                     }
+                    "sortdir" => { sortdir.push_str(value) }
+                    "mp3dir" => { mp3dir.push_str(value) }
+                    "mp4dir" => { mp4dir.push_str(value) }
+                    "pngdir" => { pngdir.push_str(value) }
+                    "base" => { base.push_str(value) }
+                    _ => {}
                 }
             }
-            Err(error) => { 
-                println!("couldn't read config file contents: {}\r\n", error);
-            }
         }
-        return Config { 
-            logging: logging,
-            sortdir: sortdir, 
-            mp3dir: mp3dir,
-            mp4dir: mp4dir,
-            pngdir: pngdir
+        Err(error) => { 
+            println!("couldn't read config file contents: {}\r\n", error);
         }
+    }
+    return Config { 
+        logging: logging,
+        sortdir: sortdir, 
+        mp3dir: mp3dir,
+        mp4dir: mp4dir,
+        pngdir: pngdir
     }
 }

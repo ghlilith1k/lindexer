@@ -17,17 +17,30 @@
 
 // dependencies
 use std::{
-    io::Write,
     fs,
-    fs::{OpenOptions,File},
     env,
-    path::{Path,PathBuf}
+    io::Write,
+    fs::{
+        OpenOptions,
+        File
+    },
+    path::{
+        Path,
+        PathBuf
+    }
 };
 use crossterm::{
-    event::{read, Event, KeyCode},
+    event::{
+        read,
+        Event,
+        KeyCode
+    },
     terminal
 };
-use chrono::{Local, Timelike};
+use chrono::{
+    Local,
+    Timelike
+};
 use glob::glob;
 
 // embedded strings
@@ -67,7 +80,7 @@ fn main() {
         mp4dir: String::new(),
         pngdir: String::new()
     };
-    let mut index = Log {
+    let mut index = logprinter::Log {
         log_index: "".to_string()
     };
     
@@ -115,34 +128,7 @@ fn main() {
 
     Input::stop();
     println!("exiting");
-    Log::writelog(LOG_FILE, &index);
     
-}
-
-// logging
-struct Log {
-    log_index: String,
-}
-impl Log {
-    
-    // adds log
-    fn printlog(&mut self, message: String, logging: bool) {
-    let now = Local::now();
-    let message = format!("[{:02}:{:02}:{:02}] {}", now.hour(), now.minute(), now.second(), message);
-    println!("{}\r\n", message);
-    if logging {
-        self.log_index.push_str(&message);
-    }
-    }
-    
-    // writes logs to file
-    fn writelog(file: &str, strings: &Log) -> std::io::Result<()> {
-        let home = env::var_os("HOME").expect("HOME not set");
-        let target = PathBuf::from(home).join(file);
-        let mut final_target = OpenOptions::new().create(true).append(true).open(target)?;
-        final_target.write_all(strings.log_index.as_bytes())
-    }
-
 }
 
 struct Input {}
