@@ -14,3 +14,44 @@
 // You should have received a copy of the GNU General Public License along
 // with this program; if not, write to the Free Software Foundation, Inc.,
 // 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+
+// dependencies
+use std::path::Path;
+use glob::glob;
+
+// file sorter
+pub struct Sort {
+    pub mp3files: Vec<String>,
+    pub mp4files: Vec<String>,
+    pub pngfiles: Vec<String>
+}
+pub fn sort(directory: String) -> Sort {
+    let mut mp3vector: Vec<String> = Vec::new();
+    let mut mp4vector: Vec<String> = Vec::new();
+    let mut pngvector: Vec<String> = Vec::new();
+    if Path::new(directory.trim()).is_dir() {
+        let sortdir = format!("{}/*", directory.trim());
+        for entry in glob(&sortdir).unwrap() {
+            match entry {
+                Ok(file) => {
+                    let file = file.to_string_lossy();
+                    if file.ends_with(".mp3") {
+                        mp3vector.push(file.to_string())
+                    } else if file.ends_with(".mp4") {
+                        mp4vector.push(file.to_string())
+                    } else if file.ends_with(".png") {
+                        pngvector.push(file.to_string())
+                    }
+                }
+                Err(error) => { println!("couldn't get entries: {}", error) }
+            }
+        }
+    } else {
+        println!("sorting directory directory not found\r\n")
+    }
+    return Sort { 
+        mp3files: mp3vector,
+        mp4files: mp4vector,
+        pngfiles: pngvector
+    }
+}

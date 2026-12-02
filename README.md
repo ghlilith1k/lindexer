@@ -66,7 +66,7 @@ just a starting point for future release
 - added example config
 - added files fetching algorithm
 
-## release v0.1.0-beta - not in development yet
+## release v0.1.0-beta - in development
 
 - heavily reshaped program structure
 - verbosily commented the code
