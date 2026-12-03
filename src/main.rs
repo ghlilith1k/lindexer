@@ -20,10 +20,35 @@
 */
 
 // embedded strings
-const CONFIG_FILE: &str = ".config/lindexer/config.conf";
-const CONFIG_DIR: &str = ".config/lindexer";
-const LOG_FILE: &str = ".config/lindexer/logs.txt";
-const CONFIG_FILE_EXAMPLE: &str = include_str!("config.conf");
+const CONFIG_FILE: &str = 
+    ".config/lindexer/config.conf"
+;
+const CONFIG_DIR: &str = 
+    ".config/lindexer"
+;
+const LOG_FILE: &str = 
+    ".config/lindexer/logs.txt"
+;
+const CONFIG_FILE_EXAMPLE: &str = include_str!(
+    "config.conf"
+);
+const INITIAL_MESSAGE: &str = 
+    "lindexer v0.1.0-beta\r
+    \rCopyright (C) 2026 ghlilith1k\r
+    \rcheck https://github.com/ghlilith1k/lindexer for details\r\n
+    \rq: quit, h: help, c: check config, s: sort\r\n"
+;
+const HELP_MESSAGE: &str = 
+    "index:\r
+    \r\x20- quit         (q): terminates the program.\r
+    \r\x20- help         (h): prints this message.\r
+    \r\x20- check config (c): checks config variables applied at runtime.\r
+    \r\x20- sort         (s): sorts files in specified directory.\r\n"
+;
+const SORTDIR_MESSAGE: &str = 
+    "no sortdir defined, please define it in ~/.config/lindexer/config.conf\r
+    \rremember, it has to be inside another directory\r\n"
+;
 
 // embedded scripts
 mod configcreator;
@@ -71,21 +96,30 @@ fn main() {
 
     // ----------| START EXECUTION |----------
     inputstarter::start();
-    println!("lindexer v0.0.3-alpha\r\nCopyright (C) 2026 ghlilith1k\r\ncheck https://github.com/ghlilith1k/lindexer for details\r\n\nq: quit, h: help, c: check config, s: sort\r\n");
+    println!("{}", INITIAL_MESSAGE);
     loop {
         match inputchecker::check() {
             'q' => { break }
             'h' => { 
-                println!("index:\r\n\x20 quit (q): terminates the program\r\n\x20 help (h): prints this message\r\n\x20 check config (c): checks config variables applied at runtime\r\n\x20 sort (s): sorts files in specified directory\r\n");
+                println!("{}", HELP_MESSAGE);
                 break
             }
             'c' => { 
-                println!("logging = {}\r\nsortdir = {}\r\nmp3dir = {}\r\nmp4dir = {}\r\npngdir = {}\r\n", 
-                logging, sortdir, mp3dir, mp4dir, pngdir
+                println!(
+                    "logging = {}\r
+                    \rsortdir = {}\r
+                    \rmp3dir = {}\r
+                    \rmp4dir = {}\r
+                    \rpngdir = {}\r\n", 
+                    logging, 
+                    sortdir, 
+                    mp3dir, 
+                    mp4dir, 
+                    pngdir
                 );
                 break
                 if sortdir == "none" {
-                    println!("no sortdir defined, please define it in ~/.config/lindexer/config.conf\r\nremember, it has to be inside another directory\r\n");
+                    println!("{}", SORTDIR_MESSAGE);
                     break
                 }
             }
