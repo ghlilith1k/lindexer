@@ -1,19 +1,23 @@
-// lindexer, a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust.
-// Copyright (C) 2026 ghlilith1k
+/* 
+ 
+ lindexer, a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust.
+ Copyright (C) 2026 ghlilith1k
 
-// This program is free software; you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation; either version 2 of the License, or
-// (at your option) any later version.
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
 
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-// You should have received a copy of the GNU General Public License along
-// with this program; if not, write to the Free Software Foundation, Inc.,
-// 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+ You should have received a copy of the GNU General Public License along
+ with this program; if not, write to the Free Software Foundation, Inc.,
+ 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+
+*/
 
 // embedded strings
 const CONFIG_FILE: &str = ".config/lindexer/config.conf";
@@ -36,15 +40,13 @@ mod logwriter;
 // main thread
 fn main() {
     
-    // all the parsi Result<(), std::io::Error> ng stuff
-    let mut filevectors = filesorter::Sort {
-        mp3files: [].to_vec(),
-        mp4files: [].to_vec(),
-        pngfiles: [].to_vec()
-    };
+    // all the parsing stuff
     if configvalidator::validate(CONFIG_FILE) == false {
         return
     }
+    let mut index = logprinter::Log {
+        log_index: "".to_string()
+    };
     let config = configparser::Config {
         logging: false,
         sortdir: String::new(),
@@ -52,8 +54,10 @@ fn main() {
         mp4dir: String::new(),
         pngdir: String::new()
     };
-    let mut index = logprinter::Log {
-        log_index: "".to_string()
+    let mut filevectors = filesorter::Sort {
+        mp3files: [].to_vec(),
+        mp4files: [].to_vec(),
+        pngfiles: [].to_vec()
     };
     
     let logging = config.logging;
@@ -65,7 +69,7 @@ fn main() {
         sortdir = "none".to_string()
     }
 
-    // ----------| THE ACTUAL CODE |----------
+    // ----------| START EXECUTION |----------
     inputstarter::start();
     println!("lindexer v0.0.3-alpha\r\nCopyright (C) 2026 ghlilith1k\r\ncheck https://github.com/ghlilith1k/lindexer for details\r\n\nq: quit, h: help, c: check config, s: sort\r\n");
     loop {
@@ -96,7 +100,7 @@ fn main() {
             _ => {}
         }
     }
-    // ----------| END |----------
+    // ----------| END EXECUTION |----------
 
     inputstopper::stop();
     println!("exiting");
