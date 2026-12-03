@@ -46,6 +46,7 @@ lindexer is a CLI utility for by-type file sorting/indexing, basically it gets t
 - add logo
 - add "features" tab in README.md
 - clarify licensing
+- in release v0.1.0-beta: sorting algorithm is broken
 
 # Changelog
 
