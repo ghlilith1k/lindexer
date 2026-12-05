@@ -1,5 +1,7 @@
 /* 
  
+ main.rs
+
  lindexer, a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust.
  Copyright (C) 2026 ghlilith1k
 
@@ -84,15 +86,16 @@ fn main() {
     
     // all the parsing stuff
     if validate_config(CONFIG_FILE) == false {
+        create_config(CONFIG_DIR, CONFIG_FILE, CONFIG_FILE_EXAMPLE);
         return
     }
     let config = parse_config(CONFIG_FILE);
 
     // ----------| START EXECUTION |----------
-    inputstarter::start();
+    start_input();
     println!("{}", INITIAL_MESSAGE);
     loop {
-        match inputchecker::check() {
+        match input() {
             'q' => { break }
             'h' => { 
                 println!("{}", HELP_MESSAGE);
@@ -101,11 +104,13 @@ fn main() {
             'c' => { 
                 println!(
                     "logging = {}\r
+                    \rdebug = {}\r
                     \rsortdir = {}\r
                     \rmp3dir = {}\r
                     \rmp4dir = {}\r
                     \rpngdir = {}\r\n", 
                     config.logging, 
+                    config.debug,
                     config.sortdir, 
                     config.mp3dir,
                     config.mp4dir, 
@@ -118,10 +123,10 @@ fn main() {
                 }
             }
             's' => {
-                //filesorter::sort(config.sortdir);
-                //fileindexer::index("mp3", &filevectors.mp3files, &mp3dir.trim());
-                //fileindexer::index("mp4", &filevectors.mp4files, &mp4dir.trim());
-                //fileindexer::index("png", &filevectors.pngfiles, &pngdir.trim());
+                let files = sort_files(config.sortdir);
+                index_files("mp3", &files.mp3files, &config.mp3dir.trim());
+                index_files("mp4", &files.mp4files, &config.mp4dir.trim());
+                index_files("png", &files.pngfiles, &config.pngdir.trim());
                 break
 
             }
@@ -130,7 +135,8 @@ fn main() {
     }
     // ----------| END EXECUTION |----------
 
-    inputstopper::stop();
+    stop_input();
     println!("exiting");
+    // write_log(LOG_FILE, logvector);
     
 }

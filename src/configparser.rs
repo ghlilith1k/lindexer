@@ -1,5 +1,7 @@
 /* 
  
+ configparser.rs
+
  lindexer, a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust.
  Copyright (C) 2026 ghlilith1k
 
@@ -29,6 +31,7 @@ use std::{
 // config parser
 pub struct Config {
     pub logging: bool,
+    pub debug: bool,
     pub sortdir: String,
     pub mp3dir: String,
     pub mp4dir: String,
@@ -36,11 +39,12 @@ pub struct Config {
 }
 pub fn parse(path: &str) -> Config {
     let mut logging = false;
-    let mut base = String::new();
-    let mut sortdir = String::new();
-    let mut mp3dir = String::new();
-    let mut mp4dir = String::new();
-    let mut pngdir = String::new();
+    let mut debug = false;
+    let mut base = "";
+    let mut sortdir = String::from(base);
+    let mut mp3dir = String::from(base);
+    let mut mp4dir = String::from(base);
+    let mut pngdir = String::from(base);
     let home = env::var_os("HOME").expect("HOME not set");
     let config_file = PathBuf::from(home).join(path);
     match fs::read_to_string(config_file) {
@@ -55,11 +59,16 @@ pub fn parse(path: &str) -> Config {
                             logging = true
                         }
                     }
+                    "debug" => {
+                        if value.trim() == "true" {
+                            debug = true
+                        }
+                    }
+                    "base" => { base = value }
                     "sortdir" => { sortdir.push_str(value) }
                     "mp3dir" => { mp3dir.push_str(value) }
                     "mp4dir" => { mp4dir.push_str(value) }
                     "pngdir" => { pngdir.push_str(value) }
-                    "base" => { base.push_str(value) }
                     _ => {}
                 }
             }
@@ -70,6 +79,7 @@ pub fn parse(path: &str) -> Config {
     }
     return Config { 
         logging: logging,
+        debug: debug,
         sortdir: sortdir, 
         mp3dir: mp3dir,
         mp4dir: mp4dir,
