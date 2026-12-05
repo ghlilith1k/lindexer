@@ -55,10 +55,10 @@ use crate::{
 // embedded strings
 const LOGO: &str = 
     "                    ____\r
-    \r       _______#### /___/________\r
-    \r     ________#### /            /\r
-    \r   _________#### / -Lindexer  /\r
-    \r __________#### /____________/\r\n"
+    \r       ------##### /___/________\r
+    \r     -------##### /            /\r
+    \r   --------##### /  Lindexer  /\r
+    \r ---------##### /____________/\r\n"
 ;
 const CONFIG_FILE: &str = 
     ".config/lindexer/config.conf"
@@ -74,7 +74,7 @@ const CONFIG_FILE_EXAMPLE: &str = include_str!(
 );
 const INITIAL_MESSAGE: &str = 
     "lindexer v0.1.0-beta\r
-    \rCopyright (C) 2026 ghlilith1k\r
+    \rCopyright (C) 2026 ghlilith1k (GNU/GPLv2)\r
     \rcheck https://github.com/ghlilith1k/lindexer for details\r\n"
 ;
 const KEYBINDS: &str = 
