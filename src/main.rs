@@ -32,6 +32,7 @@ mod inputstarter;
 mod inputstopper;
 mod logprinter;
 mod logwriter;
+mod screenclearer;
 
 // imports
 use crate::{
@@ -47,10 +48,18 @@ use crate::{
     logwriter::writelog as write_log,
     logprinter::Log as logvector,
     configparser::Config as confvector,
-    filesorter::Sort as filevector
+    filesorter::Sort as filevector,
+    screenclearer::clear as clear_screen
 };
 
 // embedded strings
+const LOGO: &str = 
+    "                    ____\r
+    \r       _______#### /___/________\r
+    \r     ________#### /            /\r
+    \r   _________#### / -Lindexer  /\r
+    \r __________#### /____________/\r\n"
+;
 const CONFIG_FILE: &str = 
     ".config/lindexer/config.conf"
 ;
@@ -66,8 +75,10 @@ const CONFIG_FILE_EXAMPLE: &str = include_str!(
 const INITIAL_MESSAGE: &str = 
     "lindexer v0.1.0-beta\r
     \rCopyright (C) 2026 ghlilith1k\r
-    \rcheck https://github.com/ghlilith1k/lindexer for details\r\n
-    \rq: quit, h: help, c: check config, s: sort\r\n"
+    \rcheck https://github.com/ghlilith1k/lindexer for details\r\n"
+;
+const KEYBINDS: &str = 
+    "q: quit, h: help, c: check config, s: sort\r\n"
 ;
 const HELP_MESSAGE: &str = 
     "index:\r
@@ -78,7 +89,7 @@ const HELP_MESSAGE: &str =
 ;
 const SORTDIR_MESSAGE: &str = 
     "no sortdir defined, please define it in ~/.config/lindexer/config.conf\r
-    \rremember, it has to be inside another directory\r\n"
+    \rremember, it has to be inside another directory\r"
 ;
 
 // main thread
@@ -92,8 +103,9 @@ fn main() {
     let config = parse_config(CONFIG_FILE);
 
     // ----------| START EXECUTION |----------
+    clear_screen();
     start_input();
-    println!("{}", INITIAL_MESSAGE);
+    println!("{}\n{}\n{}", INITIAL_MESSAGE,LOGO,KEYBINDS);
     loop {
         match input() {
             'q' => { break }
