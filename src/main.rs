@@ -7,8 +7,7 @@
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
- the Free Software Foundation; either version 2 of the License, or
- (at your option) any later version.
+ the Free Software Foundation; version 2 of the License only.
 
  This program is distributed in the hope that it will be useful,
  but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -74,7 +73,7 @@ const CONFIG_FILE_EXAMPLE: &str = include_str!(
 );
 const INITIAL_MESSAGE: &str = 
     "lindexer v0.1.0-beta\r
-    \rCopyright (C) 2026 ghlilith1k (GNU/GPLv2)\r
+    \rCopyright (C) 2026 ghlilith1k (GNU/GPLv2 only)\r
     \rcheck https://github.com/ghlilith1k/lindexer for details\r\n"
 ;
 const KEYBINDS: &str = 
@@ -135,6 +134,7 @@ fn main() {
                 }
             }
             's' => {
+                println!("{}", config.sortdir);
                 let files = sort_files(config.sortdir);
                 index_files("mp3", &files.mp3files, &config.mp3dir.trim());
                 index_files("mp4", &files.mp4files, &config.mp4dir.trim());

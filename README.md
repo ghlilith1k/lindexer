@@ -5,7 +5,7 @@ a CLI file by-type sorter/indexer (soon with online capabilities), written in Ru
   <img src="https://github.com/ghlilith1k/lindexer/blob/main/assets/preview.png" alt="lindexer preview"/>
 </p>
 
-Copyright (C) 2026 ghlilith1k - GNU/GPLv2 or later
+Copyright (C) 2026 ghlilith1k - GNU/GPLv2 only
 
 # Description
 
@@ -53,16 +53,16 @@ lindexer is a CLI utility for by-type file sorting/indexing, basically it gets t
 
 # Changelog
 
-## starting release: lindexer v0.0.1-alpha - packaged
+## starting release: lindexer v0.0.1-alpha - packaged (23/11/2026)
 
 just a starting point for future release
 
-## release: lindexer v0.0.2-alpha - packaged
+## release: lindexer v0.0.2-alpha - packaged (23/11/2026)
 
 - implemented logging
 - implemented input handling
 
-## release: lindexer v0.0.3-alpha - packaged
+## release: lindexer v0.0.3-alpha - packaged (29/11/2026)
 
 - implemented basic sorting algorithm
 - implemented fs calls
@@ -78,3 +78,4 @@ just a starting point for future release
 - improved indexing algorithm
 - fixed licensing headers
 - added logo
+- enforced GNU/GPL version 2
