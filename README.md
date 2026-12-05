@@ -75,3 +75,4 @@ just a starting point for future release
 - improved indexing algorithm
 - fixed licensing headers
 - added logo
+- added an option to modify config directly from lindexer

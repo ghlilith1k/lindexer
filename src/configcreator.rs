@@ -28,7 +28,7 @@ use std::{
 };
 
 // config creator
-fn create(dir: &str, file: &str, example: &str) {
+pub fn create(dir: &str, file: &str, example: &str) {
     let home = env::var_os("HOME").expect("HOME not set");
     let config_dir = PathBuf::from(&home).join(dir);
     let config_file = PathBuf::from(&home).join(file);

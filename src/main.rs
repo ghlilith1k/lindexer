@@ -19,6 +19,35 @@
 
 */
 
+// embedded scripts
+mod configcreator;
+mod configparser;
+mod configvalidator;
+mod fileindexer;
+mod filesorter;
+mod inputchecker;
+mod inputstarter;
+mod inputstopper;
+mod logprinter;
+mod logwriter;
+
+// imports
+use crate::{
+    configcreator::create as create_config,
+    configparser::parse as parse_config,
+    configvalidator::validate as validate_config,
+    fileindexer::index as index_files,
+    filesorter::sort as sort_files,
+    inputchecker::check as input,
+    inputstarter::start as start_input,
+    inputstopper::stop as stop_input,
+    logprinter::printlog as print_log,
+    logwriter::writelog as write_log,
+    logprinter::Log as logvector,
+    configparser::Config as confvector,
+    filesorter::Sort as filevector
+};
+
 // embedded strings
 const CONFIG_FILE: &str = 
     ".config/lindexer/config.conf"
@@ -50,49 +79,14 @@ const SORTDIR_MESSAGE: &str =
     \rremember, it has to be inside another directory\r\n"
 ;
 
-// embedded scripts
-mod configcreator;
-mod configparser;
-mod configvalidator;
-mod fileindexer;
-mod filesorter;
-mod inputchecker;
-mod inputstarter;
-mod inputstopper;
-mod logprinter;
-mod logwriter;
-
 // main thread
 fn main() {
     
     // all the parsing stuff
-    if configvalidator::validate(CONFIG_FILE) == false {
+    if validate_config(CONFIG_FILE) == false {
         return
     }
-    let mut index = logprinter::Log {
-        log_index: "".to_string()
-    };
-    let config = configparser::Config {
-        logging: false,
-        sortdir: String::new(),
-        mp3dir: String::new(),
-        mp4dir: String::new(),
-        pngdir: String::new()
-    };
-    let mut filevectors = filesorter::Sort {
-        mp3files: [].to_vec(),
-        mp4files: [].to_vec(),
-        pngfiles: [].to_vec()
-    };
-    
-    let logging = config.logging;
-    let mut sortdir = config.sortdir;
-    let mp3dir = config.mp3dir;
-    let mp4dir = config.mp4dir;
-    let pngdir = config.pngdir;
-    if sortdir == "".to_string() {
-        sortdir = "none".to_string()
-    }
+    let config = parse_config(CONFIG_FILE);
 
     // ----------| START EXECUTION |----------
     inputstarter::start();
@@ -111,23 +105,23 @@ fn main() {
                     \rmp3dir = {}\r
                     \rmp4dir = {}\r
                     \rpngdir = {}\r\n", 
-                    logging, 
-                    sortdir, 
-                    mp3dir, 
-                    mp4dir, 
-                    pngdir
+                    config.logging, 
+                    config.sortdir, 
+                    config.mp3dir,
+                    config.mp4dir, 
+                    config.pngdir
                 );
                 break
-                if sortdir == "none" {
+                if config.sortdir == "none" {
                     println!("{}", SORTDIR_MESSAGE);
                     break
                 }
             }
             's' => {
-                filesorter::sort(sortdir);
-                fileindexer::index("mp3", &filevectors.mp3files, &mp3dir.trim());
-                fileindexer::index("mp4", &filevectors.mp4files, &mp4dir.trim());
-                fileindexer::index("png", &filevectors.pngfiles, &pngdir.trim());
+                //filesorter::sort(config.sortdir);
+                //fileindexer::index("mp3", &filevectors.mp3files, &mp3dir.trim());
+                //fileindexer::index("mp4", &filevectors.mp4files, &mp4dir.trim());
+                //fileindexer::index("png", &filevectors.pngfiles, &pngdir.trim());
                 break
 
             }
