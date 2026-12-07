@@ -1,9 +1,18 @@
 # lindexer
-a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust.
-Copyright (C) 2026 ghlilith1k - GNU/GPLv2 only.
-<p align="right">
-  <img src="https://github.com/ghlilith1k/lindexer/blob/main/assets/preview.png" alt="lindexer preview"/>
-</p>
+<table>
+  <tr>
+    <td>
+      <p>
+        a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust.
+        Copyright (C) 2026 ghlilith1k - GNU/GPLv2 only.
+      </p>
+    </td>
+    <td>
+      <img src="assets/preview.png" width="200">
+    </td>
+  </tr>
+</table>
+
 # Description
 
 lindexer is a CLI utility for by-type file sorting/indexing, basically it gets the list of all files in a specific directory (the main directory where you put all files of every kind you want to sort) and lindexer sorts them in the corresponding directory based on the file type. it works using a sequential algorithm that detects file wildcards, assigns a certain directory to it, then moves the file in the assigned directory. in the future, lindexer will also support online file grabbing/indexing (basically giving lindexer a list of youtube/spotify or other platforms links and lindexer converts and downloads the videos/audio/files and sort/indexes them automatically but this part is still getting planned). note that this project is pretty big and it will take a lot of time to code, stay tuned for updates.
