@@ -8,7 +8,7 @@
       </p>
     </td>
     <td>
-      <img src="assets/preview.png" width="1000">
+      <img src="assets/preview.png" width="2000">
     </td>
   </tr>
 </table>
