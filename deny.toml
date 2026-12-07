@@ -1,0 +1,7 @@
+[licenses]
+allow = [
+    "GPL-2.0-only",
+    "MIT",
+    "Unicode-3.0",
+    "WTFPL",
+]
