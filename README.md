@@ -2,10 +2,10 @@
 <table>
   <tr>
     <td>
-      <p>
+      <b>
         a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust. Copyright (C) 2026 ghlilith1k.
         GNU/GPLv2 only.
-      </p>
+      </b>
     </td>
     <td>
       <img src="assets/preview.png" width="2000">
