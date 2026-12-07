@@ -1,4 +1,4 @@
-# lindexer
+# Lindexer
 <table>
   <tr>
     <td>
@@ -8,7 +8,7 @@
       </p>
     </td>
     <td>
-      <img src="assets/preview.png" width="500">
+      <img src="assets/preview.png" width="1000">
     </td>
   </tr>
 </table>
