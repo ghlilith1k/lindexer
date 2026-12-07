@@ -28,9 +28,11 @@ use std::{
 };
 
 // config parser
+#[derive(Debug)]
 pub struct Config {
     pub logging: bool,
     pub debug: bool,
+    pub base: String,
     pub sortdir: String,
     pub mp3dir: String,
     pub mp4dir: String,
@@ -39,11 +41,11 @@ pub struct Config {
 pub fn parse(path: &str) -> Config {
     let mut logging = false;
     let mut debug = false;
-    let mut base = "";
-    let mut sortdir = String::from(base);
-    let mut mp3dir = String::from(base);
-    let mut mp4dir = String::from(base);
-    let mut pngdir = String::from(base);
+    let mut base = String::new();
+    let mut sortdir = String::from(base.clone());
+    let mut mp3dir = String::from(base.clone());
+    let mut mp4dir = String::from(base.clone());
+    let mut pngdir = String::from(base.clone());
     let home = env::var_os("HOME").expect("HOME not set");
     let config_file = PathBuf::from(home).join(path);
     match fs::read_to_string(config_file) {
@@ -63,7 +65,7 @@ pub fn parse(path: &str) -> Config {
                             debug = true
                         }
                     }
-                    "base" => { base = value }
+                    "base" => { base = value.trim().to_string(); }
                     "sortdir" => { sortdir.push_str(value) }
                     "mp3dir" => { mp3dir.push_str(value) }
                     "mp4dir" => { mp4dir.push_str(value) }
@@ -79,6 +81,7 @@ pub fn parse(path: &str) -> Config {
     return Config { 
         logging: logging,
         debug: debug,
+        base: base.trim().to_string(),
         sortdir: sortdir, 
         mp3dir: mp3dir,
         mp4dir: mp4dir,

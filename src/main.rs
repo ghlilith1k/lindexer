@@ -134,7 +134,9 @@ fn main() {
                 }
             }
             's' => {
-                println!("{}", config.sortdir);
+                if config.debug {
+                    println!("{:?}", config)
+                }
                 let files = sort_files(config.sortdir);
                 index_files("mp3", &files.mp3files, &config.mp3dir.trim());
                 index_files("mp4", &files.mp4files, &config.mp4dir.trim());

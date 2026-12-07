@@ -54,12 +54,14 @@ pub fn index(vectype: &str, source: &Vec<String>, target: &str) {
             Err(error) => { println!("couldn't move {} to {}: {}\r\n", file, filetarget, error) }
         }
     }
-    if counter == source.len() {
-        match vectype {
-            "mp3" => { println!("{} audio files moved successfully\r\n", counter) }
-            "mp4" => { println!("{} video files moved successfully\r\n", counter) }
-            "png" => { println!("{} image files moved successfully\r\n", counter) }
-            _ => {}
+    if source.len() == 1 {
+        if counter == source.len() {
+            match vectype {
+                "mp3" => { println!("{} audio files moved successfully\r\n", counter) }
+                "mp4" => { println!("{} video files moved successfully\r\n", counter) }
+                "png" => { println!("{} image files moved successfully\r\n", counter) }
+                _ => {}
+            }
         }
     }
 }
