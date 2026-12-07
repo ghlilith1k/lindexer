@@ -3,8 +3,7 @@
   <tr>
     <td>
       <p>
-        a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust.
-        Copyright (C) 2026 ghlilith1k - GNU/GPLv2 only.
+        a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust. Copyright (C) 2026 ghlilith1k - GNU/GPLv2 only.
       </p>
     </td>
     <td>
