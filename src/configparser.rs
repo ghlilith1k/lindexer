@@ -82,9 +82,9 @@ pub fn parse(path: &str) -> Config {
         logging: logging,
         debug: debug,
         base: base.trim().to_string(),
-        sortdir: sortdir, 
-        mp3dir: mp3dir,
-        mp4dir: mp4dir,
-        pngdir: pngdir
+        sortdir: sortdir.trim().to_string(),
+        mp3dir: mp3dir.trim().to_string(),
+        mp4dir: mp4dir.trim().to_string(),
+        pngdir: pngdir.trim().to_string()
     }
 }

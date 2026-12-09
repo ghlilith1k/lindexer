@@ -25,7 +25,7 @@ use std::fs;
 
 // file indexer
 pub fn index(vectype: &str, source: &Vec<String>, target: &str) {
-    if source.len() == 1 {
+    if source.len() == 0 {
         match vectype {
             "mp3" => { println!("no audio files to sort\r\n") }
             "mp4" => { println!("no video files to sort\r\n") }
@@ -45,7 +45,7 @@ pub fn index(vectype: &str, source: &Vec<String>, target: &str) {
             Ok(_) => { 
                 match fs::remove_file(file) {
                     Ok(_) => {
-                        println!("{} moved to {} successfully\r\n", file, filetarget);
+                        // println!("{} moved to {} successfully\r\n", file, filetarget);
                         counter += 1
                     }
                     Err(error) => { println!("{} got copied but didn't got cleaned properly\r\n", error) }
@@ -54,14 +54,13 @@ pub fn index(vectype: &str, source: &Vec<String>, target: &str) {
             Err(error) => { println!("couldn't move {} to {}: {}\r\n", file, filetarget, error) }
         }
     }
-    if source.len() == 1 {
-        if counter == source.len() {
-            match vectype {
-                "mp3" => { println!("{} audio files moved successfully\r\n", counter) }
-                "mp4" => { println!("{} video files moved successfully\r\n", counter) }
-                "png" => { println!("{} image files moved successfully\r\n", counter) }
-                _ => {}
-            }
+    if counter == source.len() {
+        match vectype {
+            "mp3" => { println!("{} audio files moved successfully\r\n", counter) }
+            "mp4" => { println!("{} video files moved successfully\r\n", counter) }
+            "png" => { println!("{} image files moved successfully\r\n", counter) }
+            _ => {}
         }
     }
+
 }

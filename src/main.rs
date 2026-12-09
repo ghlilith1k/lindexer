@@ -29,8 +29,8 @@ mod filesorter;
 mod inputchecker;
 mod inputstarter;
 mod inputstopper;
-mod logprinter;
-mod logwriter;
+//mod logprinter;
+//mod logwriter;
 mod screenclearer;
 
 // imports
@@ -43,11 +43,9 @@ use crate::{
     inputchecker::check as input,
     inputstarter::start as start_input,
     inputstopper::stop as stop_input,
-    logprinter::printlog as print_log,
-    logwriter::writelog as write_log,
-    logprinter::Log as logvector,
-    configparser::Config as confvector,
-    filesorter::Sort as filevector,
+    //logprinter::printlog as print_log,
+    //logwriter::writelog as write_log,
+    //logprinter::Log as logvector,
     screenclearer::clear as clear_screen
 };
 
@@ -60,14 +58,14 @@ const LOGO: &str =
     \r ---------##### /____________/\r\n"
 ;
 const CONFIG_FILE: &str = 
-    ".config/lindexer/config.conf"
+    ".lindexer/config.conf"
 ;
 const CONFIG_DIR: &str = 
-    ".config/lindexer"
+    ".lindexer"
 ;
-const LOG_FILE: &str = 
-    ".config/lindexer/logs.txt"
-;
+//const LOG_FILE: &str = 
+//    ".lindexer/logs.txt"
+//;
 const CONFIG_FILE_EXAMPLE: &str = include_str!(
     "config.conf"
 );
@@ -87,7 +85,7 @@ const HELP_MESSAGE: &str =
     \r\x20- sort         (s): sorts files in specified directory.\r\n"
 ;
 const SORTDIR_MESSAGE: &str = 
-    "no sortdir defined, please define it in ~/.config/lindexer/config.conf\r
+    "no sortdir defined, please define it in ~/.lindexer/config.conf\r
     \rremember, it has to be inside another directory\r"
 ;
 
@@ -116,13 +114,15 @@ fn main() {
                 println!(
                     "logging = {}\r
                     \rdebug = {}\r
+                    \rbase = {}\r
                     \rsortdir = {}\r
                     \rmp3dir = {}\r
                     \rmp4dir = {}\r
                     \rpngdir = {}\r\n", 
                     config.logging, 
                     config.debug,
-                    config.sortdir, 
+                    config.base,
+                    config.sortdir,
                     config.mp3dir,
                     config.mp4dir, 
                     config.pngdir

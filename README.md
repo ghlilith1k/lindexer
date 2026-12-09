@@ -85,3 +85,4 @@ just a starting point for future release
 - fixed licensing headers
 - added logo
 - enforced GNU/GPL version 2
+- switched config directory from ~/.config/lindexer to ~/.lindexer
