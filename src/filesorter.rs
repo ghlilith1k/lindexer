@@ -23,7 +23,7 @@
 // dependencies
 use std::path::Path;
 use glob::glob;
-use crate::configparser::Config;
+// use crate::configparser::Config;
 
 // file sorter
 pub struct Sort {
@@ -53,7 +53,7 @@ pub fn sort(directory: String) -> Sort {
             }
         }
     } else {
-        println!("sorting directory directory not found,\r\nplease run lindexer inside {}.\r\n",  );
+        println!("sorting directory directory not found,\r\nplease run lindexer inside base directory.\r\n",  );
     }
     return Sort { 
         mp3files: mp3vector,
