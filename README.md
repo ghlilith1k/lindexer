@@ -20,7 +20,7 @@ lindexer is a CLI utility for by-type file sorting/indexing, basically it gets t
 
 # How to Install:
 
-    make
+    sudo make
 
 # Usage:
 
@@ -39,23 +39,7 @@ lindexer is a CLI utility for by-type file sorting/indexing, basically it gets t
 
 # Dev Notes / Known Issues
 
-- finish parsing implementation
-- work on sorting algorithm
-- work on config arguments
-- rework on logging
-- implement an indexing algorithm based on config "*dir" extensions
-- make the program lighter and shorter
-- improve config parsing
-- implement a more advanced sorting algorithm
-- implement automatic directory maker/resolver
-- extend config
-- add logo
-- add "features" tab in README.md
-- clarify licensing
-- in release v0.1.0-beta: sorting algorithm is broken
-- use .toml for config
-- add an option to modify config directly from lindexer
-- add debug feature
+- fully rewrite algorithms
 
 # Changelog
 
