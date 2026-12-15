@@ -71,6 +71,6 @@ just a starting point for future release
 - enforced GNU/GPL version 2
 - switched config directory from ~/.config/lindexer to ~/.lindexer
 
-## mayor release: lindexer v0.1.1-beta - in development
+## mayor release: lindexer v0.2.0-beta - in development
 
 - basically everything in release v0.1.0-beta but rewritten nicely and improved algorithms

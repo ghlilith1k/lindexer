@@ -1,6 +1,6 @@
 /* 
  
- main.rs
+ main.rs - v0.1.1-beta
 
  lindexer, a CLI file by-type sorter/indexer (soon with online capabilities), written in Rust.
  Copyright (C) 2026 ghlilith1k
@@ -20,4 +20,36 @@
 
 */
 
-fn main() {}
+/* needed modules */
+mod entry_discoverer;
+mod entry_indexer;
+mod config_parser;
+mod menu_builder;
+mod logger;
+
+/* dependencies */
+use crate::{
+    
+    config_parser::config_parse as config_parse
+
+};
+
+/* embedded strings */
+const CONFIG_DIRECTORY: &str = 
+ 
+    ".lindexer"
+
+;
+
+const CONFIG_FILE: &str = 
+
+    "lindexer.toml"
+    
+;
+
+/* main execution flux */
+fn main() {
+
+    config_parse(CONFIG_DIRECTORY, CONFIG_FILE, false);
+
+}

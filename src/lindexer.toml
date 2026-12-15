@@ -1,0 +1,5 @@
+[directories]
+
+main_directory = stuff
+other_directories = songs photos videos pdfs zips
+assigned_type = mp3 png mp4 pdf zip
