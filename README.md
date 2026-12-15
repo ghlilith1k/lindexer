@@ -76,7 +76,7 @@ just a starting point for future release
 - added example config
 - added files fetching algorithm
 
-## mayor release: lindexer v0.1.0-beta - in development
+## release: lindexer v0.1.0-beta - skipped
 
 - heavily reshaped program structure
 - verbosily commented the code
@@ -86,3 +86,7 @@ just a starting point for future release
 - added logo
 - enforced GNU/GPL version 2
 - switched config directory from ~/.config/lindexer to ~/.lindexer
+
+## mayor release: lindexer v0.1.1-beta - in development
+
+- basically everything in release v0.1.0-beta but rewritten nicely and improved algorithms
