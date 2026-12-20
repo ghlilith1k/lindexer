@@ -20,15 +20,6 @@
 */
 
 /* dependencies */
-use std::{
-    env
-};
-use glob::glob;
+
 
 /* execution flux */
-pub fn discover(target_dir: &str) {
-
-    /* paths initialization */
-    
-
-}
