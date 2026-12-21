@@ -48,7 +48,7 @@ impl Config {
                 /* prints message if it succeeds  */
                 Ok(_) => {
 
-                    println!("config directory create successfully!")
+                    println!("config directory created successfully!")
 
                 }
 
@@ -75,7 +75,7 @@ impl Config {
                 /* prints message if it succeeds */
                 Ok(_) => {
 
-                    println!("config file create successfully!")
+                    println!("config file created successfully!")
 
                 }
 
@@ -92,10 +92,10 @@ impl Config {
         }
 
         /* checks if config file is empty */
-        if Path::new(config_file_path).is_empty() {
+        if fs::read_to_string(config_file_path).expect("failed to read file").is_empty() {
 
             /* proceed with config file example writing if config file is empty */
-            println!("config file is empty, writing example config")
+            println!("config file is empty, writing example config to config file")
             
         } else {
 
