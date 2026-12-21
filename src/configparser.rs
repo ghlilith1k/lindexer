@@ -1,6 +1,6 @@
 /* 
  
- configparser.rs - v0.2.0-beta
+ configparser.rs - v0.2.0-beta (testing only, not finished)
 
  SPDX-License-Identifier: GPL-2.0-only
 
@@ -9,82 +9,81 @@
 /* dependencies */
 use std::{
     fs,
-    fs::File,
     env,
-    path::{
-        Path
-    }
+    fs::File,
+    path::Path
 };
 
-/* embedded strings */
-const CONFIG_DIRECTORY_PATH: &str = "/.lindexer";
-const CONFIG_FILE_PATH: &str = "/lindexer.toml";
-const CONFIG_FILE_CONTENTS: &str = include_str!("lindexer.toml");
-
+/* config struct */
 pub struct Config {
-
-    main_directory: String,
-    other_directories: Vec<String>,
-    assigned_types: Vec<String>
 
 }
 
-/* execution flux */
-pub fn config_parser() -> Config {  
+/* config system implementations */
+impl Config {
     
-    /* 
-        checks if both config directory and config file exists,
-        if they don't, then creates them.
-    */
-    let main_directory = String::new();
-    let other_directories: Vec<String> = Vec::new();
-    let assigned_types: Vec<String> = Vec::new();
-    let user_home_directory = env::var_os("HOME").expect("HOME not set").to_str().unwrap().to_string();
-    let config_directory_path = format!("{}{}", user_home_directory, CONFIG_DIRECTORY_PATH);
-    let config_file_path = format!("{}{}", config_directory_path, CONFIG_FILE_PATH);
-    println!("{} {} {}", user_home_directory, config_directory_path, config_file_path);
-    loop {
+    /* config creator */
+    pub fn config_create(config_directory_path: &str, config_file_path: &str) {
+
+        /* home directory path constructing */
+        let home_directory = env::var_os("HOME").expect("HOME not set");
+        let home_directory = home_directory.to_str().unwrap();
+        let home_directory= home_directory.trim().to_string();
         
-        match Path::new(&config_directory_path).is_dir() {
+        /* config directory path constructing */
+        let config_directory_path = home_directory.clone() + config_directory_path;
 
-            true => {
+        /* config file path constructing */
+        let config_file_path = config_directory_path.clone() + config_file_path;
+        
+        /* config directory maker */
 
-                match File::create(&config_file_path) {
+        /* checks if config directory exists */
+        if !Path::new(&config_directory_path).is_dir() {
+            
+            /* creates config directory */
+            match fs::create_dir(config_directory_path) {
 
-                    Ok(_) => {
+                /* prints message if it succeeds  */
+                Ok(_) => {
 
-                        println!("config file successfully created at {}\r\n", config_file_path);
-                        break
+                    println!("config directory create successfully!")
 
-                    }
+                }
 
-                    Err(error) => {
+                /* prints message if it fails */
+                Err(error) => {
 
-                        println!("couldn't create config file at {}: {}\r\n", config_file_path, error);
-                        break
-
-                    }
+                    println!("couldn't create config file: {error}");
+                    return
 
                 }
 
             }
 
-            false => {
+        }
 
-                match fs::create_dir(&config_directory_path) {
+        /* config file maker */
 
-                    Ok(_) => {
+        /* checks if config file exists*/
+        if !Path::new(&config_file_path).is_file() {
 
-                        println!("config directory successfully created at {}\r\n", config_directory_path)
+            /* creates config file */
+            match File::create(config_file_path) {
 
-                    }
+                /* prints message if it succeeds */
+                Ok(_) => {
 
-                    Err(error) => {
+                    println!("config file create successfully!");
+                    return
 
-                        println!("couldn't create config file at {}: {}\r\n", config_directory_path, error);
-                        break
+                }
 
-                    }
+                /* prints error if it fails */
+                Err(error) => {
+
+                    println!("couldn't create config file: {error}");
+                    return
 
                 }
 
@@ -95,3 +94,5 @@ pub fn config_parser() -> Config {
     }
 
 }
+
+/* EOF */

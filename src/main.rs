@@ -1,29 +1,34 @@
 /* 
  
- main.rs - v0.2.0-beta
+ main.rs - v0.2.0-beta (testing only, not finished)
 
  SPDX-License-Identifier: GPL-2.0-only
 
 */
 
 /* needed modules */
-mod entrydiscoverer;
-mod fileindexer;
 mod configparser;
-mod menubuilder;
-mod logger;
+mod screenclearer;
 
 /* dependencies */
 use crate::{
-    configparser::config_parser as config_parser
+    
+    configparser::Config as Config,
+    screenclearer::screen_clear as screen_clear
+
 };
 
-/* embedded strings */
-
+/* constants */
+const CONFIG_DIRECTORY_PATH: &str = "/.lindexer";
+const CONFIG_FILE_PATH: &str = "/lindexer.toml";
+const CONFIG_FILE_STRINGS: &str = include_str!("lindexer.toml");
 
 /* main execution flux */
 fn main() {
 
-    
+    screen_clear();
+    Config::config_create(CONFIG_DIRECTORY_PATH, CONFIG_FILE_PATH)
 
 }
+
+/* EOF */
