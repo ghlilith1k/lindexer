@@ -27,7 +27,7 @@ const CONFIG_FILE_STRINGS: &str = include_str!("lindexer.toml");
 fn main() {
 
     screen_clear();
-    Config::config_create(CONFIG_DIRECTORY_PATH, CONFIG_FILE_PATH)
+    Config::config_create(CONFIG_DIRECTORY_PATH, CONFIG_FILE_PATH, CONFIG_FILE_STRINGS)
 
 }
 

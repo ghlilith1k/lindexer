@@ -23,7 +23,7 @@ pub struct Config {
 impl Config {
     
     /* config creator */
-    pub fn config_create(config_directory_path: &str, config_file_path: &str) {
+    pub fn config_create(config_directory_path: &str, config_file_path: &str, config_file_strings: &str) {
 
         /* home directory path constructing */
         let home_directory = env::var_os("HOME").expect("HOME not set");
@@ -35,6 +35,7 @@ impl Config {
 
         /* config file path constructing */
         let config_file_path = config_directory_path.clone() + config_file_path;
+        let config_file_path = config_file_path.trim();
         
         /* config directory maker */
 
@@ -66,7 +67,7 @@ impl Config {
         /* config file maker */
 
         /* checks if config file exists*/
-        if !Path::new(&config_file_path).is_file() {
+        if !Path::new(config_file_path).is_file() {
 
             /* creates config file */
             match File::create(config_file_path) {
@@ -74,8 +75,7 @@ impl Config {
                 /* prints message if it succeeds */
                 Ok(_) => {
 
-                    println!("config file create successfully!");
-                    return
+                    println!("config file create successfully!")
 
                 }
 
@@ -86,6 +86,27 @@ impl Config {
                     return
 
                 }
+
+            }
+
+        }
+
+        /* writes example config to config file */
+        match fs::write(config_file_path, config_file_strings) {
+
+            /* prints message if it succeeds  */
+            Ok(_) => {
+
+                println!("example config wrote to config file successfully!");
+                return
+
+            }
+
+            /* prints error if it fails */
+            Err(error) => {
+
+                println!("couldn't write example config to config file: {error}");
+                return
 
             }
 
