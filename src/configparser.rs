@@ -23,7 +23,7 @@ pub struct Config {
 impl Config {
     
     /* config creator */
-    pub fn config_create(config_directory_path: &str, config_file_path: &str, config_file_strings: &str) {
+    pub fn create(config_directory_path: &str, config_file_path: &str, config_file_strings: &str) {
 
         /* home directory path constructing */
         let home_directory = env::var_os("HOME").expect("HOME not set");
@@ -91,6 +91,19 @@ impl Config {
 
         }
 
+        /* checks if config file is empty */
+        if Path::new(config_file_path).is_empty() {
+
+            /* proceed with config file example writing if config file is empty */
+            println!("config file is empty, writing example config")
+            
+        } else {
+
+            /* exit early if config file is not empty */
+            return
+
+        }
+
         /* writes example config to config file */
         match fs::write(config_file_path, config_file_strings) {
 
@@ -109,6 +122,59 @@ impl Config {
                 return
 
             }
+
+        }
+
+    }
+
+    /* config parser */
+    pub fn parse(config_directory_path: &str, config_file_path: &str) {
+
+        /* home directory path constructing */
+        let home_directory = env::var_os("HOME").expect("HOME not set");
+        let home_directory = home_directory.to_str().unwrap();
+        let home_directory = home_directory.trim().to_string();        
+
+        /* config directory path constructing */
+        let config_directory_path = home_directory + config_directory_path;
+
+        /* config file path constructing */
+        let config_file_path = config_directory_path + config_file_path;
+        let config_file_path = config_file_path.trim();
+        
+        /* config file contents initalization */
+        let mut config_file_contents = String::new();
+
+        /* Config struct variables constructing */
+        let main_directory = String::new();
+        let other_directories: Vec<String> = Vec::new();
+        let assigned_types: Vec<String> = Vec::new();
+
+        /* config file parsing algorithm */
+        
+        /* read config file contents */
+        match fs::read_to_string(config_file_path) {
+
+            /* pushes config file contents to external variable if it succeeds */
+            Ok(contents) => {
+
+                config_file_contents.push_str(&contents);
+
+            }
+
+            /* prints error if it fails */
+            Err(error) => {
+
+                println!("couldn't read config file contents: {error}")
+
+            }
+
+        }
+
+        /* divides sections */
+        for line in config_file_contents.lines() {
+
+            println!("{line}")
 
         }
 
